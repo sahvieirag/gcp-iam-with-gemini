@@ -1,0 +1,390 @@
+[
+  {
+    "service": "Cloud Storage",
+    "prefix": "storage",
+    "roles": [
+      {
+        "role": "roles/storage.objectViewer",
+        "title": "Storage Object Viewer",
+        "description": "Permite visualizar objetos e seus metadados no Cloud Storage. Não permite listar buckets.",
+        "permissions": [
+          "storage.objects.get",
+          "storage.objects.list"
+        ]
+      },
+      {
+        "role": "roles/storage.objectCreator",
+        "title": "Storage Object Creator",
+        "description": "Permite criar objetos no Cloud Storage. Não permite visualizar nem deletar.",
+        "permissions": [
+          "storage.objects.create"
+        ]
+      },
+      {
+        "role": "roles/storage.objectAdmin",
+        "title": "Storage Object Admin",
+        "description": "Controle total sobre objetos no Cloud Storage, incluindo criação, leitura e exclusão.",
+        "permissions": [
+          "storage.objects.create",
+          "storage.objects.get",
+          "storage.objects.list",
+          "storage.objects.update",
+          "storage.objects.delete"
+        ]
+      },
+      {
+        "role": "roles/storage.admin",
+        "title": "Storage Admin",
+        "description": "Controle total sobre todos os buckets e objetos no Cloud Storage.",
+        "permissions": [
+          "storage.buckets.create",
+          "storage.buckets.delete",
+          "storage.buckets.get",
+          "storage.buckets.list",
+          "storage.objects.create",
+          "storage.objects.delete",
+          "storage.objects.get",
+          "storage.objects.list",
+          "storage.objects.update"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "storage.objects.get",
+        "description": "Permite ler dados e metadados de objetos em buckets."
+      },
+      {
+        "name": "storage.objects.list",
+        "description": "Permite listar objetos contidos em um bucket."
+      },
+      {
+        "name": "storage.objects.create",
+        "description": "Permite criar novos objetos e enviar arquivos."
+      },
+      {
+        "name": "storage.objects.delete",
+        "description": "Permite deletar objetos de um bucket."
+      },
+      {
+        "name": "storage.buckets.list",
+        "description": "Permite listar todos os buckets do projeto."
+      },
+      {
+        "name": "storage.buckets.get",
+        "description": "Permite ler metadados e configurações de um bucket."
+      }
+    ]
+  },
+  {
+    "service": "BigQuery",
+    "prefix": "bigquery",
+    "roles": [
+      {
+        "role": "roles/bigquery.dataViewer",
+        "title": "BigQuery Data Viewer",
+        "description": "Permite visualizar tabelas, esquemas e ler dados de datasets do BigQuery.",
+        "permissions": [
+          "bigquery.datasets.get",
+          "bigquery.tables.get",
+          "bigquery.tables.getData",
+          "bigquery.tables.list"
+        ]
+      },
+      {
+        "role": "roles/bigquery.dataEditor",
+        "title": "BigQuery Data Editor",
+        "description": "Permite ler e editar dados, além de criar e deletar tabelas em datasets.",
+        "permissions": [
+          "bigquery.datasets.get",
+          "bigquery.tables.get",
+          "bigquery.tables.getData",
+          "bigquery.tables.list",
+          "bigquery.tables.create",
+          "bigquery.tables.update",
+          "bigquery.tables.delete"
+        ]
+      },
+      {
+        "role": "roles/bigquery.user",
+        "title": "BigQuery User",
+        "description": "Permite executar queries, criar tabelas temporárias e ler dados de datasets públicos.",
+        "permissions": [
+          "bigquery.jobs.create",
+          "bigquery.readsessions.create",
+          "bigquery.tables.getData"
+        ]
+      },
+      {
+        "role": "roles/bigquery.admin",
+        "title": "BigQuery Admin",
+        "description": "Acesso administrativo completo aos recursos e dados do BigQuery.",
+        "permissions": [
+          "bigquery.datasets.create",
+          "bigquery.datasets.delete",
+          "bigquery.datasets.get",
+          "bigquery.tables.create",
+          "bigquery.tables.delete",
+          "bigquery.tables.get",
+          "bigquery.tables.getData",
+          "bigquery.tables.update",
+          "bigquery.jobs.create"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "bigquery.tables.getData",
+        "description": "Permite ler o conteúdo (linhas) de tabelas e partições."
+      },
+      {
+        "name": "bigquery.tables.get",
+        "description": "Permite ler metadados e esquemas das tabelas."
+      },
+      {
+        "name": "bigquery.tables.create",
+        "description": "Permite criar novas tabelas em um dataset."
+      },
+      {
+        "name": "bigquery.tables.delete",
+        "description": "Permite deletar tabelas existentes."
+      },
+      {
+        "name": "bigquery.jobs.create",
+        "description": "Permite submeter e rodar consultas SQL (jobs) no BigQuery."
+      },
+      {
+        "name": "bigquery.datasets.get",
+        "description": "Permite inspecionar configurações de datasets."
+      }
+    ]
+  },
+  {
+    "service": "Compute Engine",
+    "prefix": "compute",
+    "roles": [
+      {
+        "role": "roles/compute.viewer",
+        "title": "Compute Viewer",
+        "description": "Permite visualizar todas as instâncias de VM, discos e redes.",
+        "permissions": [
+          "compute.instances.get",
+          "compute.instances.list",
+          "compute.disks.get",
+          "compute.disks.list",
+          "compute.networks.get",
+          "compute.networks.list"
+        ]
+      },
+      {
+        "role": "roles/compute.instanceAdmin.v1",
+        "title": "Compute Instance Admin",
+        "description": "Controle total sobre VMs, incluindo criar, deletar, ligar, desligar e reconfigurar.",
+        "permissions": [
+          "compute.instances.create",
+          "compute.instances.delete",
+          "compute.instances.get",
+          "compute.instances.list",
+          "compute.instances.start",
+          "compute.instances.stop",
+          "compute.instances.update",
+          "compute.disks.use"
+        ]
+      },
+      {
+        "role": "roles/compute.networkAdmin",
+        "title": "Compute Network Admin",
+        "description": "Permite gerenciar firewalls, redes VPC, rotas e balanceadores de carga.",
+        "permissions": [
+          "compute.networks.create",
+          "compute.networks.delete",
+          "compute.networks.get",
+          "compute.networks.list",
+          "compute.firewalls.create",
+          "compute.firewalls.delete",
+          "compute.firewalls.list"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "compute.instances.start",
+        "description": "Permite iniciar/ligar uma VM suspensa ou desligada."
+      },
+      {
+        "name": "compute.instances.stop",
+        "description": "Permite desligar/parar uma VM ativa."
+      },
+      {
+        "name": "compute.instances.create",
+        "description": "Permite criar novas instâncias de máquinas virtuais."
+      },
+      {
+        "name": "compute.instances.delete",
+        "description": "Permite excluir permanentemente instâncias de VM."
+      },
+      {
+        "name": "compute.firewalls.create",
+        "description": "Permite criar novas regras de firewall de rede."
+      }
+    ]
+  },
+  {
+    "service": "Pub/Sub",
+    "prefix": "pubsub",
+    "roles": [
+      {
+        "role": "roles/pubsub.viewer",
+        "title": "Pub/Sub Viewer",
+        "description": "Permite visualizar tópicos, subscrições e esquemas.",
+        "permissions": [
+          "pubsub.topics.get",
+          "pubsub.topics.list",
+          "pubsub.subscriptions.get",
+          "pubsub.subscriptions.list"
+        ]
+      },
+      {
+        "role": "roles/pubsub.publisher",
+        "title": "Pub/Sub Publisher",
+        "description": "Permite publicar mensagens em tópicos do Pub/Sub.",
+        "permissions": [
+          "pubsub.topics.get",
+          "pubsub.topics.publish"
+        ]
+      },
+      {
+        "role": "roles/pubsub.subscriber",
+        "title": "Pub/Sub Subscriber",
+        "description": "Permite consumir/puxar mensagens de subscrições.",
+        "permissions": [
+          "pubsub.subscriptions.consume",
+          "pubsub.subscriptions.get"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "pubsub.topics.publish",
+        "description": "Permite enviar cargas úteis de mensagens para um tópico."
+      },
+      {
+        "name": "pubsub.subscriptions.consume",
+        "description": "Permite receber e confirmar mensagens de uma subscrição."
+      },
+      {
+        "name": "pubsub.topics.create",
+        "description": "Permite criar novos tópicos de mensageria."
+      }
+    ]
+  },
+  {
+    "service": "Secret Manager",
+    "prefix": "secretmanager",
+    "roles": [
+      {
+        "role": "roles/secretmanager.secretAccessor",
+        "title": "Secret Manager Secret Accessor",
+        "description": "Acesso de leitura estrito para recuperar o valor das senhas e chaves de API.",
+        "permissions": [
+          "secretmanager.versions.access"
+        ]
+      },
+      {
+        "role": "roles/secretmanager.viewer",
+        "title": "Secret Manager Viewer",
+        "description": "Permite visualizar metadados sobre segredos, mas não o valor confidencial deles.",
+        "permissions": [
+          "secretmanager.secrets.get",
+          "secretmanager.secrets.list"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "secretmanager.versions.access",
+        "description": "Permite descriptografar e ler o valor do segredo armazenado."
+      },
+      {
+        "name": "secretmanager.secrets.create",
+        "description": "Permite criar novas pastas e definições de segredos."
+      }
+    ]
+  },
+  {
+    "service": "Cloud Run",
+    "prefix": "run",
+    "roles": [
+      {
+        "role": "roles/run.viewer",
+        "title": "Cloud Run Viewer",
+        "description": "Permite visualizar serviços do Cloud Run e configurações de deployment.",
+        "permissions": [
+          "run.services.get",
+          "run.services.list",
+          "run.revisions.get",
+          "run.revisions.list"
+        ]
+      },
+      {
+        "role": "roles/run.developer",
+        "title": "Cloud Run Developer",
+        "description": "Permite criar, atualizar e implantar novas revisões de serviços do Cloud Run.",
+        "permissions": [
+          "run.services.create",
+          "run.services.update",
+          "run.services.get",
+          "run.services.list",
+          "run.revisions.get"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "run.services.create",
+        "description": "Permite implantar um novo microsserviço no Cloud Run."
+      },
+      {
+        "name": "run.services.update",
+        "description": "Permite reconfigurar variáveis, limites ou imagem de um serviço."
+      }
+    ]
+  },
+  {
+    "service": "Cloud Firestore",
+    "prefix": "datastore",
+    "roles": [
+      {
+        "role": "roles/datastore.viewer",
+        "title": "Cloud Datastore Viewer",
+        "description": "Permite ler dados de documentos no Firestore.",
+        "permissions": [
+          "datastore.entities.get",
+          "datastore.entities.list"
+        ]
+      },
+      {
+        "role": "roles/datastore.user",
+        "title": "Cloud Datastore User",
+        "description": "Permite ler, escrever e deletar documentos no Firestore.",
+        "permissions": [
+          "datastore.entities.get",
+          "datastore.entities.list",
+          "datastore.entities.create",
+          "datastore.entities.update",
+          "datastore.entities.delete"
+        ]
+      }
+    ],
+    "commonPermissions": [
+      {
+        "name": "datastore.entities.get",
+        "description": "Permite carregar um documento por ID."
+      },
+      {
+        "name": "datastore.entities.create",
+        "description": "Permite salvar novos registros/documentos."
+      }
+    ]
+  }
+]
