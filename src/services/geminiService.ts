@@ -165,10 +165,52 @@ Ensure your response is valid JSON that strictly adheres to the requested schema
     if (!responseText) {
       throw new Error("Empty response from Gemini API");
     }
-
     return JSON.parse(responseText) as GeminiResponse;
   } catch (error) {
     console.error("Gemini API call failed:", error);
+    throw error;
+  }
+};
+
+export const auditRoleRiskWithAi = async (
+  apiKey: string,
+  roleName: string,
+  permissions: string[],
+  language: 'pt' | 'en'
+): Promise<string> => {
+  const genAI = new GoogleGenerativeAI(apiKey);
+  const model = genAI.getGenerativeModel({
+    model: 'gemini-3.5-flash',
+  });
+  
+  const systemInstruction = `You are a Principal Google Cloud (GCP) Security and IAM Architect.
+Your task is to perform an on-demand, deep-dive Zero-Trust Security Threat Audit of a requested GCP IAM Role.
+Analyze the role name, its set of permissions, and evaluate potential threats, misuse cases, privilege escalation vectors, lateral movement capabilities, and destructive potential.
+
+Follow these strict guidelines:
+1. Provide a comprehensive summary of the role and its core intent.
+2. Outline specific attack scenarios / threat models (e.g., what an attacker could do if they compromised a service account with this role).
+3. Evaluate privilege escalation vectors (such as iam.serviceAccounts.actAs, setIamPolicy, key creation).
+4. List recommendations following Zero-Trust principles.
+5. Keep the report highly professional, technical, structured, and formatted in beautiful Markdown.
+6. The report must be written entirely in ${language === 'pt' ? 'Portuguese (Português - PT-BR)' : 'English (EN)'}.`;
+
+  const prompt = `Analyze the following GCP Role:
+Role Name: ${roleName}
+Permissions Included (${permissions.length} total):
+${permissions.join('\n')}`;
+
+  try {
+    const result = await model.generateContent({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+      },
+      systemInstruction,
+    });
+    return result.response.text() || '';
+  } catch (error) {
+    console.error("Gemini API call failed for role audit:", error);
     throw error;
   }
 };

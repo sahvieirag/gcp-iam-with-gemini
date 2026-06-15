@@ -35,8 +35,11 @@ By simply describing what a user or service needs to achieve in **natural langua
 
 - 🤖 **Gemini-Powered Smart Analyst**: Connects to the robust `gemini-3.5-flash` model using system-instruction security profiles and strict JSON schemas for precise, reliable recommendations.
 - 🛡️ **Zero Trust Auditor**: Audits recommendations against security standards, displaying clear risk levels and Google-Alert-style security banners.
+- 📊 **GCP Role Risk Evaluator**: Instantly analyze any standard, custom, or synced GCP role to calculate its dynamic risk score (0-100), risk level (LOW, MEDIUM, HIGH), and specific vulnerabilities, featuring a premium SVG dial progress gauge and an on-demand Deep-Dive Zero-Trust AI Audit Report powered by Gemini.
 - 🎭 **Fully Bilingual (EN / PT-BR)**: Dynamic toggle on the Navbar translates 100% of UI labels, quick-test suggestions, and instructs the Gemini AI to respond in the selected language.
 - 📁 **Custom Role Builder**: Displays recommended custom roles, with interactive actions to "Copy YAML", "Download YAML", and "Copy `gcloud` CLI command" with tactile feedback.
+- ⚡ **Real-Time Live API Search**: A secondary tab inside the IAM Explorer which queries Google's official REST APIs in real-time (`permissions:queryTestablePermissions`) to discover all testable permissions in your specific Google Cloud project.
+- 🔗 **Real-Time Predefined Role Inspection**: Clicking any role dynamically triggers a real-time `roles.get` call to Google's REST API (`https://iam.googleapis.com/v1/{roleName}`) to fetch live, detailed permissions, with automatic local/offline fallback.
 - 🔍 **Interactive IAM Explorer**: A fast browser of the GCP roles catalog with responsive search (fuzzy search on role ID, title, or permissions) and hover tooltips explaining individual permissions.
 - 📦 **Zero-Infra Serverless Design**: Uses an asynchronous offline database loader (`public/gcp_iam_db.json`) with an automatic fallback sement (`src/data/gcp_roles_seed.json`), requiring zero active databases and scaling to infinity on container hosts.
 - 🔌 **Dynamic CLI Sync Script**: Includes a local Python script (`scripts/sync_gcp_iam.py`) to scrape and compile the *entire* GCP predefined roles dataset directly from official Google APIs.
@@ -104,25 +107,56 @@ gcp-iam-with-gemini/
    ```
    Open your browser to the local address shown in your console (usually `http://localhost:5173`).
 
-4. **Add Your Gemini API Key**:
-   Click on the **"Chave API / API Key"** button on the top-right of the navigation bar, paste your key (`AIzaSy...`), and click **Save**. It is stored safely only in your browser's local storage.
+4. **Add Your Configurations**:
+   Click on the **"Chave API / API Key"** button on the top-right of the navigation bar to configure:
+   * **Gemini API Key**: Paste your key (`AIzaSy...`) for AI Least Privilege requirements calculations.
+   * **GCP Access Token**: (Optional) Paste your temporary OAuth2 access token for live API integrations.
+   * **GCP Project ID**: (Optional) Input your Google Cloud Project ID for real-time permissions query.
+   All values are saved securely and solely in your browser's local sandbox (`localStorage`).
 
 ---
 
-## 🔄 Updating the GCP Catalog
+## 🔄 Live Integrations & GCP API Synchronization
 
-We provide a Python script that connects directly to the Google Cloud APIs using your local `gcloud` credentials. It pulls the **entire** live list of predefined roles and their included permissions, groups them cleanly, and compiles `public/gcp_iam_db.json`.
+To ensure the AdvisorIAM portal stays completely synced with production environments, we support two dynamic live synchronization methods and live REST API integrations directly from the client.
 
-1. **Prerequisites**: Make sure you are authenticated with Google Cloud CLI:
+### 1. Real-Time Permissions Search (Live API Search Tab ⚡)
+Query Google Cloud's official testable permissions catalog in real-time:
+1. **Retrieve Configurations**:
+   * Get your Project ID:
+     ```bash
+     gcloud config get-value project
+     ```
+   * Get your temporary Access Token (expires in 1 hour):
+     ```bash
+     gcloud auth print-access-token
+     ```
+2. **Setup Settings**: Save both values in the Settings Modal in the top-right corner.
+3. **Search Live**: Select the **"Live API Search ⚡"** tab in the Explorer, type a search query, and click **"Search Permissions on API"**.
+4. **Endpoint**: This queries Google Cloud's REST API:
+   `POST https://iam.googleapis.com/v1/permissions:queryTestablePermissions`
+   with a request payload target of:
+   `{ "fullResourceName": "//cloudresourcemanager.googleapis.com/projects/YOUR_PROJECT_ID", "pageSize": 1000 }`
+
+### 2. Browser-Direct Predefined Roles Synchronization (On-Demand Caching)
+Sync and store the entire global predefined roles catalog directly into your browser's local storage:
+1. **Prerequisites**: Paste your temporary GCP Access Token in the settings.
+2. **Execute Sync**: Click **"Sync with Google API"** inside the Settings Modal.
+3. **Endpoint**: The portal issues an authenticated GET request to:
+   `https://iam.googleapis.com/v1/roles?view=FULL`
+   It formats the payload, refreshes the catalog in-memory, and persists it. Once successful, the UI badge automatically updates to **"Catalog: GCP Live API ⚡"** and all subsequent least-privilege AI reviews and interactive queries will utilize this live dataset!
+
+### 3. Local Python Scraping (Offline Production Builds)
+To compile a production-ready roles database statically into the repository (ideal for deployment with Nginx inside secure, offline network architectures):
+1. **Login Locally**:
    ```bash
    gcloud auth login
    ```
-
-2. **Run the Synchronizer Script**:
+2. **Execute Scraper Script**:
    ```bash
    python3 scripts/sync_gcp_iam.py
    ```
-   This will download all roles with `FULL` view parameters and instantly update your portal's catalog to match the latest live GCP IAM database!
+   This Python script scrapes Google Cloud REST APIs, resolves permission details, and bundles the resulting schema directly into `public/gcp_iam_db.json`. The application automatically loads this catalog on mount!
 
 ---
 

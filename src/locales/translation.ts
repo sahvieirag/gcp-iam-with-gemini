@@ -63,6 +63,42 @@ export interface TranslationType {
   errorGeneric: string;
   dbStatusBuiltIn: string;
   dbStatusFull: string;
+  dbStatusLive: string;
+  
+  gcpTokenLabel: string;
+  gcpTokenPlaceholder: string;
+  gcpTokenHelp: string;
+  syncLiveBtn: string;
+  syncLiveLoading: string;
+  syncLiveSuccess: string;
+  syncLiveError: string;
+
+  gcpProjectLabel: string;
+  gcpProjectPlaceholder: string;
+  gcpProjectHelp: string;
+  explorerCatalogTab: string;
+  explorerLiveTab: string;
+  explorerLiveDesc: string;
+  explorerLiveSearchBtn: string;
+  explorerLiveNoResults: string;
+  explorerLiveProjectRequired: string;
+  explorerLiveTokenRequired: string;
+  explorerLiveStageLabel: string;
+  explorerLiveSupportLabel: string;
+  
+  roleEvaluatorHeader: string;
+  roleEvaluatorSub: string;
+  roleEvaluatorLabel: string;
+  roleEvaluatorPlaceholder: string;
+  roleEvaluatorScoreLabel: string;
+  roleEvaluatorLevelLabel: string;
+  roleEvaluatorWarningsLabel: string;
+  roleEvaluatorPermissionsCount: string;
+  roleEvaluatorNoRole: string;
+  roleEvaluatorAiAuditBtn: string;
+  roleEvaluatorAiAuditLoading: string;
+  roleEvaluatorAiAuditHeader: string;
+  roleEvaluatorRoleNotFound: string;
 }
 
 export const translations: Record<'pt' | 'en', TranslationType> = {
@@ -93,7 +129,7 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     suggestion3Text: "Acesso a Chaves e Segredos",
     suggestion3Prompt: "Criar uma permissão de leitura estrita para ler um segredo do Secret Manager e gerenciar chaves de criptografia KMS, além de desligar VMs do Compute Engine em caso de emergência.",
     
-    resultsHeader: "Recomendações de IAM Sugeridas",
+    resultsHeader: "IAM Recommendations",
     predefinedTab: "Papéis Predefinidos (GCP)",
     customTab: "Papel Customizado Recomendado",
     predefinedRolesDesc: "Papéis nativos do GCP mapeados para o seu requisito. Note as permissões adicionadas em excesso que podem comprometer a segurança.",
@@ -130,18 +166,54 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     errorMissingPrompt: "Por favor, digite os seus requisitos de acesso antes de analisar.",
     errorGeneric: "Ocorreu um erro ao processar a requisição com o Gemini. Por favor, verifique sua chave de API ou tente novamente.",
     dbStatusBuiltIn: "Catálogo: Semente Local 📦",
-    dbStatusFull: "Catálogo: Completo GCP (Estático) 🚀"
+    dbStatusFull: "Catálogo: Completo GCP (Estático) 🚀",
+    dbStatusLive: "Catálogo: GCP Live API ⚡",
+    
+    gcpTokenLabel: "GCP Access Token (Opcional - Sincronização ao Vivo)",
+    gcpTokenPlaceholder: "Cole o token de 'gcloud auth print-access-token'",
+    gcpTokenHelp: "Gere o token temporário rodando no terminal: gcloud auth print-access-token",
+    syncLiveBtn: "Sincronizar com a API do Google",
+    syncLiveLoading: "Baixando e estruturando dados do Google Cloud...",
+    syncLiveSuccess: "Catálogo atualizado com sucesso! {count} papéis importados.",
+    syncLiveError: "Falha ao sincronizar com o GCP. Verifique se o seu Access Token é válido.",
+
+    gcpProjectLabel: "ID do Projeto GCP (Opcional - Busca em Tempo Real)",
+    gcpProjectPlaceholder: "Ex: meu-projeto-gcp-123",
+    gcpProjectHelp: "Descubra o ID do projeto atual rodando: gcloud config get-value project",
+    explorerCatalogTab: "Catálogo Sincronizado",
+    explorerLiveTab: "Pesquisa na API (Tempo Real ⚡)",
+    explorerLiveDesc: "Consulte diretamente o registro oficial de permissões testáveis no seu projeto do Google Cloud usando o seu token de acesso.",
+    explorerLiveSearchBtn: "Buscar Permissões na API",
+    explorerLiveNoResults: "Nenhuma permissão encontrada. Digite um termo de busca e clique em Buscar.",
+    explorerLiveProjectRequired: "Por favor, configure o ID do Projeto GCP nas configurações (API Key / Token no canto superior direito) para usar a busca ao vivo na API.",
+    explorerLiveTokenRequired: "Por favor, configure o GCP Access Token nas configurações para autenticar a chamada na API do Google Cloud.",
+    explorerLiveStageLabel: "Estágio:",
+    explorerLiveSupportLabel: "Suporte Custom Role:",
+    
+    roleEvaluatorHeader: "Calculadora de Risco de Papel (Role Risk Evaluator)",
+    roleEvaluatorSub: "Insira qualquer papel do GCP para avaliar instantaneamente seu nível de risco de segurança, vulnerabilidades potenciais e executar uma auditoria de IA.",
+    roleEvaluatorLabel: "Papel do GCP desejado:",
+    roleEvaluatorPlaceholder: "Ex: roles/storage.objectAdmin, roles/owner, roles/compute.viewer",
+    roleEvaluatorScoreLabel: "Score de Risco",
+    roleEvaluatorLevelLabel: "Severidade",
+    roleEvaluatorWarningsLabel: "Vulnerabilidades Detectadas",
+    roleEvaluatorPermissionsCount: "Número de permissões inclusas:",
+    roleEvaluatorNoRole: "Digite ou selecione um papel para iniciar a avaliação.",
+    roleEvaluatorAiAuditBtn: "Auditoria de IA Zero-Trust",
+    roleEvaluatorAiAuditLoading: "Analisando ameaças com IA Zero-Trust...",
+    roleEvaluatorAiAuditHeader: "Relatório de Auditoria de IA Zero-Trust",
+    roleEvaluatorRoleNotFound: "Papel não encontrado no catálogo local. A avaliação usará detecções dinâmicas se você prosseguir."
   },
   en: {
     navTitle: "AdvisorIAM",
     navSubtitle: "GCP Least Privilege with AI",
     langBtn: "Português",
     apiKeyBtn: "API Key",
-    apiKeyModalTitle: "Configure Gemini API Key",
-    apiKeyModalDesc: "Your API key is saved securely only inside your browser (localStorage) and is sent directly to Google Gen AI servers.",
+    apiKeyModalTitle: "Configure Gemini API Key & GCP Token",
+    apiKeyModalDesc: "Your API key and tokens are saved securely only inside your browser (localStorage) and are sent directly to official Google APIs.",
     apiKeyLabel: "Gemini API Key",
     apiKeyPlaceholder: "Paste your AIzaSy... key here",
-    apiKeySave: "Save Key",
+    apiKeySave: "Save Configurations",
     apiKeyCancel: "Cancel",
     apiKeySuccess: "API Key saved successfully!",
     
@@ -159,7 +231,7 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     suggestion3Text: "Secret & KMS Access",
     suggestion3Prompt: "Create a strict read permission to read a secret from Secret Manager, manage KMS encryption keys, and turn off Compute Engine VMs in case of emergency.",
     
-    resultsHeader: "Suggested IAM Recommendations",
+    resultsHeader: "IAM Recommendations",
     predefinedTab: "Predefined Roles (GCP)",
     customTab: "Recommended Custom Role",
     predefinedRolesDesc: "Native GCP roles mapped to your requirements. Note the excess permissions included, which may compromise security.",
@@ -196,6 +268,42 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     errorMissingPrompt: "Please write your access requirements before analyzing.",
     errorGeneric: "An error occurred while processing the request with Gemini. Please verify your API Key or try again.",
     dbStatusBuiltIn: "Catalog: Local Seed 📦",
-    dbStatusFull: "Catalog: Full GCP (Static) 🚀"
+    dbStatusFull: "Catalog: Full GCP (Static) 🚀",
+    dbStatusLive: "Catalog: GCP Live API ⚡",
+    
+    gcpTokenLabel: "GCP Access Token (Optional - Live Sync)",
+    gcpTokenPlaceholder: "Paste your token from 'gcloud auth print-access-token'",
+    gcpTokenHelp: "Generate your temporary token in terminal by running: gcloud auth print-access-token",
+    syncLiveBtn: "Sync with Google API",
+    syncLiveLoading: "Fetching and organizing Google Cloud data...",
+    syncLiveSuccess: "Catalog updated successfully! {count} roles imported.",
+    syncLiveError: "Failed to sync with GCP. Verify your Access Token is valid.",
+
+    gcpProjectLabel: "GCP Project ID (Optional - Real-Time Search)",
+    gcpProjectPlaceholder: "e.g., my-gcp-project-123",
+    gcpProjectHelp: "Discover the current project ID in terminal by running: gcloud config get-value project",
+    explorerCatalogTab: "Synced Catalog",
+    explorerLiveTab: "Live API Search ⚡",
+    explorerLiveDesc: "Directly query the official Google Cloud live testable permissions registry using your access token.",
+    explorerLiveSearchBtn: "Search Permissions on API",
+    explorerLiveNoResults: "No permissions found. Type a search term and click Search.",
+    explorerLiveProjectRequired: "Please configure the GCP Project ID in the settings (API Key / Token in the top-right corner) to use live API search.",
+    explorerLiveTokenRequired: "Please configure the GCP Access Token in the settings to authenticate requests with Google Cloud API.",
+    explorerLiveStageLabel: "Stage:",
+    explorerLiveSupportLabel: "Custom Role Support:",
+    
+    roleEvaluatorHeader: "GCP Role Risk Evaluator",
+    roleEvaluatorSub: "Enter any GCP Role to instantly evaluate its security risk level, potential vulnerabilities, and run an on-demand AI security audit.",
+    roleEvaluatorLabel: "Desired GCP Role:",
+    roleEvaluatorPlaceholder: "e.g., roles/storage.objectAdmin, roles/owner, roles/compute.viewer",
+    roleEvaluatorScoreLabel: "Risk Score",
+    roleEvaluatorLevelLabel: "Severity Level",
+    roleEvaluatorWarningsLabel: "Detected Vulnerabilities",
+    roleEvaluatorPermissionsCount: "Included permissions count:",
+    roleEvaluatorNoRole: "Enter or select a role to start the evaluation.",
+    roleEvaluatorAiAuditBtn: "Zero-Trust AI Security Audit",
+    roleEvaluatorAiAuditLoading: "Analyzing threats with Zero-Trust AI...",
+    roleEvaluatorAiAuditHeader: "Zero-Trust AI Security Audit Report",
+    roleEvaluatorRoleNotFound: "Role not found in the local catalog. Dynamic analysis will be performed if you proceed."
   }
 };
